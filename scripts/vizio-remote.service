@@ -1,0 +1,12 @@
+[Unit]
+Description=Vizio remote helper
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/Projects/vizio-remote/target/release/vizio-remote run
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

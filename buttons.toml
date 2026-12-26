@@ -1,0 +1,114 @@
+# Vizio remote helper
+#
+# The left side is the button on the remote.
+# The right side is what this computer should do.
+#
+# A button can do one of four things:
+#   mouse   = "up"             move the cursor (up, down, left, right)
+#   mouse   = "click"          left click. "right_click" is the other button
+#   key     = "enter"          type a key (hold it while the button is held)
+#   key     = "ctrl+alt+t"     type a shortcut once
+#   command = "xdg-open …"     run a command
+#   ignore  = true             do nothing
+#
+# repeat = true on a command runs it again while you hold the button.
+# {config} in a command is replaced with the path of this file.
+#
+# Save the file. The helper picks the change up the next time you press a button.
+# Find a button that is not listed:  ./remote learn
+
+[remote]
+# Attach to the Bluetooth device whose name contains this.
+# This computer's remote is "XRT281v7023 Keyboard".
+name = "XRT"
+
+# --- Direction pad ----------------------------------------------------------
+# These move a real mouse cursor, so the remote can drive whatever is on screen.
+# Hold a direction to keep moving. Holding OK holds the mouse button down, so you can drag.
+
+[buttons.up]
+mouse = "up"
+
+[buttons.down]
+mouse = "down"
+
+[buttons.left]
+mouse = "left"
+
+[buttons.right]
+mouse = "right"
+
+[buttons.ok]
+mouse = "click"
+
+[buttons.back]
+key = "escape"
+
+# Opens the application launcher on Omarchy (the Super key).
+[buttons.home]
+key = "super"
+
+# --- Sound on this computer (PipeWire) --------------------------------------
+
+[buttons.volume_up]
+command = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
+repeat = true
+
+[buttons.volume_down]
+command = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+repeat = true
+
+[buttons.mute]
+command = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+
+# --- Power and picture ------------------------------------------------------
+
+# Left as "do nothing" on purpose, so this button cannot turn the computer off.
+[buttons.power]
+ignore = true
+
+# On a TV this switches HDMI. On a computer it has no job until you give it one.
+[buttons.input]
+ignore = true
+
+# Opens this file, so the remote can show you where to change a button.
+[buttons.setup]
+command = "xdg-open {config}"
+
+# --- Coloured app buttons ---------------------------------------------------
+
+[buttons.netflix]
+command = "xdg-open https://www.netflix.com"
+
+[buttons.prime]
+command = "xdg-open https://www.primevideo.com"
+
+[buttons.disney]
+command = "xdg-open https://www.disneyplus.com"
+
+[buttons.paramount]
+command = "xdg-open https://www.paramountplus.com"
+
+[buttons.iheart]
+command = "xdg-open https://www.iheart.com"
+
+[buttons.xumo]
+command = "xdg-open https://play.xumo.com"
+
+[buttons.watch_free]
+command = "xdg-open https://www.watchfreeplus.com"
+
+# Green Spotify button. The remote sends scan 00070092.
+[buttons.spotify]
+scan = "00070092"
+command = "omarchy-launch-webapp https://open.spotify.com/"
+
+# --- Buttons that do nothing until you change them --------------------------
+
+# Right click.
+[buttons.star]
+mouse = "right_click"
+
+# The microphone button. This helper does not record audio.
+[buttons.mic]
+ignore = true

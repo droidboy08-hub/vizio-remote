@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Vizio Remote
+Comment=Change what each button on the Vizio remote does
+Exec=/home/droid/Projects/vizio-remote/remote
+Terminal=false
+Type=Application
+Categories=Utility;
+StartupNotify=true

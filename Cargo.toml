@@ -1,0 +1,15 @@
+[package]
+name = "vizio-remote"
+version = "0.1.0"
+edition = "2021"
+description = "Use a paired Vizio remote as a configurable controller for this computer"
+publish = false
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+evdev = "0.13"
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+wayland-client = "0.31.15"
+wayland-protocols-wlr = "0.3.12"

@@ -1,0 +1,3 @@
+# Let the person logged in on this computer read a Vizio remote.
+# The Bluetooth name looks like "XRT281v7023 Keyboard".
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="XRT*", TAG+="uaccess", MODE="0660", GROUP="input"
